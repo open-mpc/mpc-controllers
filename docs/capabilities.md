@@ -34,6 +34,7 @@ device tests. Verified on 3.10.0.49 and 3.10.1.8 unless noted.
 | Press Force buttons from a script | `mpc.force.<name>` (every Force button: `Press/Release/Hold/DoublePress/Help`) |
 | Copy / delete clips and scenes | `clipMatrix.CopyClip(sc, sr, dc, dr)`, `DeleteClip(c, r)`, `InsertRows(r, n)` + `CopyRow(src, dst)` (COMMUNITY C16) |
 | Edit notes | `selectedClip.events`: `CreateNoteEvent`, `DeleteEvent`, `SetNote`, `SetNoteVelocity`, `MoveEvent`, `SetNoteRatchet` |
+| Read and edit notes of any track's clip (not from Lua alone) | the [MPC Clip Bridge](https://github.com/stampman3000-jpg/mpc-clip-bridge) addin plus a helper process; clip rows in the script: 0 = arrangement, 1 up = clips (FINDINGS 40, 41) |
 | Transport / undo | `sequencer.*`, `commandManager.Undo/Redo`, `clipMatrix.StopAllClips` |
 | Send MIDI out (LEDs, sysex) | `midiOut.SendMIDINoteOn/CC/Sysex(outputIndex)` |
 | Receive MIDI | callbacks `HandleMIDINoteOn/Off`, `HandleMIDICC`, `HandleMIDISysex` (escape 0x0A/0x0D/0x27/0x5C, FINDINGS 36), `HandleTimer` |

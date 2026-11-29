@@ -7,8 +7,8 @@ Each wall lists how we hit it and what (if anything) gets round it.
 | **No state dump**: `#GetState` / `mpc.GetState` are nil in a script (the registrar exists in the binary but doesn't reach Lua) | FINDINGS 19, 25 (device, 3.10.0.49) | Read MPC's memory from a preloaded shim (needs root), or from a library the script loads with `package.loadlib` (FINDINGS 35) |
 | **No LED/light state for Force controls**: scripts get no feedback for `mpc.force.*` buttons | FINDINGS 30 | Derive lights from state you can read, or dim/bright-while-held |
 | **Track input-port values are opaque IDs**, not indices or name hashes (0x7FFFFFFD = default/All; e.g. Force Link = -809768406). Stable across a restart and saved in the project; unknown across units or firmware | FINDINGS 34 (device, Live III 3.10.1.12) | Set the port by hand once and read it with `GetTrackInputPort(name)`, or copy it from a track the user set |
-| **Cannot drive a non-current track** directly: `aperture.SelectTrack` moves MPC's own current track; there is no separate controller track | FINDINGS 33 | Route by MIDI input instead: set a track's input port/channel/monitoring by name (FINDINGS 34) |
-| **Note editing only on the selected clip**: no per-clip events object | FINDINGS 33 | Select the clip first, or native route |
+| **Cannot drive a non-current track** directly: `aperture.SelectTrack` moves MPC's own current track; there is no separate controller track | FINDINGS 33 | Route by MIDI input instead: set a track's input port/channel/monitoring by name (FINDINGS 34). To edit its notes: the Clip Bridge addin (FINDINGS 41) |
+| **Note editing only on the selected clip**: no per-clip events object | FINDINGS 33 | Select the clip first, or the [MPC Clip Bridge](https://github.com/stampman3000-jpg/mpc-clip-bridge) addin with a helper process, which also reads notes (FINDINGS 41) |
 | **Scale/root of pad perform is invisible**: `padPerform`/`keyboardControl` are only the two buttons | FINDINGS 29 | Read from MPC's memory (offsets per build) |
 | **`qlinks[i].GetPosition()` lags one change**; `Twist` wraps | FINDINGS 26 | Use MPC's own infinite-CC mapping; cap per-step deltas |
 | **`qlinks[i].SetPosition` doesn't reach the parameter**: only `ValueString` changes | COMMUNITY C3 (device, 3.10.1.8) | `Touch()` + `Twist(delta)`, or route the CC with `AddInfiniteCCToQLink` |
@@ -21,6 +21,7 @@ Each wall lists how we hit it and what (if anything) gets round it.
 | **No dependable "is this plugin a drum kit?"**: `pads.IsPadVisible` has been wrong both ways | FINDINGS 37 | Give the user a manual switch |
 | **`clipMatrix.GetColumns` can miss an added track** | FINDINGS 38 | Also count the named `tracks.normalTracks[i]` |
 | **Selecting a track from a script doesn't move the record arm**: the armed track keeps receiving the notes | FINDINGS 39 | `tracks.normalTracks[i].SetRecArm(bool)` |
+| **Clip row 0 is not the first clip**: it is the track's arrangement; `TriggerClip(c, 0)` switches the track to it | FINDINGS 40 | Number clips from 1 |
 | **No `io` or `os` in the Lua VM**: no files, no commands from Lua itself | FINDINGS 35 (device, Live III) | `package.loadlib` works: put that work in a native library |
 | **Each native function call costs ~2.9 ms** (one audio block); 32 per tick stall the screen | COMMUNITY C12 (device, Live II) | Poll properties (`.value`), which are free; keep function calls for actions |
 | **Not reachable**: doubling a clip's length, metronome play mode, a plugin's name, retrospective record (except by pressing Shift + Rec) | COMMUNITY C15, C16 | |
