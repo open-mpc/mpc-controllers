@@ -1,0 +1,14 @@
+{
+  "id": "movelink",
+  "name": "MoveLink",
+  "abbrev": "LINK",
+  "version": "0.0.1",
+  "description": "Move as a remote control surface for the MPC Live III (spike: TCP bridge)",
+  "dsp": "dsp.so",
+  "ui": "ui.js",
+  "api_version": 2,
+  "component_type": "overtake",
+  "capabilities": {
+    "suspend_keeps_js": true
+  }
+}
