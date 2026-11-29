@@ -36,7 +36,7 @@ device tests. Verified on 3.10.0.49 and 3.10.1.8 unless noted.
 | Edit notes | `selectedClip.events`: `CreateNoteEvent`, `DeleteEvent`, `SetNote`, `SetNoteVelocity`, `MoveEvent`, `SetNoteRatchet` |
 | Transport / undo | `sequencer.*`, `commandManager.Undo/Redo`, `clipMatrix.StopAllClips` |
 | Send MIDI out (LEDs, sysex) | `midiOut.SendMIDINoteOn/CC/Sysex(outputIndex)` |
-| Receive MIDI | callbacks `HandleMIDINoteOn/Off`, `HandleMIDICC`, `HandleMIDISysex`, `HandleTimer` |
+| Receive MIDI | callbacks `HandleMIDINoteOn/Off`, `HandleMIDICC`, `HandleMIDISysex` (escape 0x0A/0x0D/0x27/0x5C, FINDINGS 36), `HandleTimer` |
 | Show feedback | `ui.ShowTUIFeedback`, `popups.*`, aperture `Show()/SetLabel()` |
 | Switch views | `engineMode.RequestModeChange(name)`; names follow the menu labels (`"Clip Editor"`, `"List Edit"`), list them with `GetAvailableModes()` (COMMUNITY C11) |
 | Hand a button to a native control at runtime | `RemoveCCToScript`, then `mappings.controlSurface.AddCCToControl(ch, cc, "Tap Tempo")`; reverse on release (COMMUNITY C8) |
@@ -45,6 +45,9 @@ device tests. Verified on 3.10.0.49 and 3.10.1.8 unless noted.
 | Everything else | [api-reference.md](api-reference.md): every name on 3.10.1.8, from fuzboxz's table dump (COMMUNITY C1) |
 
 ## Useful facts
+- **Script logs:** `print` output and script errors (e.g. `sol: syntax error`, FINDINGS 36) land in the system journal
+  (`journalctl`, tagged `az01-launch-MPC`).
+- **Record arm decides who hears you:** select a track from a script and the armed track still gets the notes (FINDINGS 39).
 - **Q-link numbering is column-major** on the Live III: knob j (0-3, left to right) in bank b is Q-link `4*(3-j)+b` (FINDINGS 26).
 - Drum NOTE layout on a 64-pad Force: banks A-D are 4x4 quadrants, A bottom-left, B bottom-right, C top-left, D top-right (FINDINGS 20).
 - Pads, step sequencer, Force buttons, per-track state are all reachable; see [recipes](recipes/).

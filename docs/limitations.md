@@ -17,6 +17,10 @@ Each wall lists how we hit it and what (if anything) gets round it.
 | **The `.ini` loader fails silently** (bad `scriptVersion`, missing `[info]`, wrong port name) | COMMUNITY C5, C9 | `scriptVersion=1.0`; port name from `/proc/asound/seq/clients`; a check like LPP3's `check-ini.sh` |
 | **No scriptable cue on the Force**: `Solo` only works in "solo tracks" mode | COMMUNITY C10 (Force, 3.10.1.12) | Emulate `mpc.force.solo` + the track button |
 | **Pad colours have no listener**; no readable selected Q-link; no API for the 8x8 pad view | COMMUNITY C8 | Poll pad colours (~100 ms) |
+| **Sysex into a script breaks on bytes 0x0A, 0x0D, 0x27, 0x5C** (the message is compiled into a Lua string literal) and arrives slowly | FINDINGS 36 (device, Live III 3.10.1.12) | Escape those bytes at the sender; send a few messages a second, only on change |
+| **No dependable "is this plugin a drum kit?"**: `pads.IsPadVisible` has been wrong both ways | FINDINGS 37 | Give the user a manual switch |
+| **`clipMatrix.GetColumns` can miss an added track** | FINDINGS 38 | Also count the named `tracks.normalTracks[i]` |
+| **Selecting a track from a script doesn't move the record arm**: the armed track keeps receiving the notes | FINDINGS 39 | `tracks.normalTracks[i].SetRecArm(bool)` |
 | **No `io` or `os` in the Lua VM**: no files, no commands from Lua itself | FINDINGS 35 (device, Live III) | `package.loadlib` works: put that work in a native library |
 | **Each native function call costs ~2.9 ms** (one audio block); 32 per tick stall the screen | COMMUNITY C12 (device, Live II) | Poll properties (`.value`), which are free; keep function calls for actions |
 | **Not reachable**: doubling a clip's length, metronome play mode, a plugin's name, retrospective record (except by pressing Shift + Rec) | COMMUNITY C15, C16 | |
