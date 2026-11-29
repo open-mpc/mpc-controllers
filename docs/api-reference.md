@@ -16,7 +16,7 @@ saw on an empty project; read and write them through `.value`, and most can be l
 ## Device table (`dev`)
 
 ### `dev`
-The device table, named after the script file. MPC calls the `Handle*` and `On*` functions; you define them.
+The device table, named after the script file. MPC calls the `Handle*` and `On*` functions; you define them. `HandleMIDISysex` gets its bytes through a Lua string literal: 0x0A, 0x0D, 0x27 and 0x5C break it (FINDINGS 36).
 - **Functions:** `HandleMIDICC`, `HandleMIDINoteOff`, `HandleMIDINoteOn`, `HandleMIDISysex`, `HandleTimer`, `OnLoad`, `OnUnload`, `ResetControls`
 - **Sub-tables:** `clipMatrixAperture`, `mappings`, `midiOut`, `timer`
 
@@ -95,7 +95,7 @@ Hand a CC to an MPC Q-link natively. `AddInfiniteCCToQLink` verified (LCXL3, 16/
 - **Properties:** `Count` (0)
 
 ### `mpc.tracks.normalTracks[i]`
-128 slots whatever the project holds; count with `SizeNormalTracks()`. Index = global clip-matrix column, but not the MPC UI's track number when non-mixable tracks exist (COMMUNITY C7).
+128 slots whatever the project holds; count with `SizeNormalTracks()` (or the named slots). `SetRecArm(bool)` verified; the armed track receives controller notes whichever track is selected (FINDINGS 39). Index = global clip-matrix column, but not the MPC UI's track number when non-mixable tracks exist (COMMUNITY C7).
 - **Functions:** `GetColour`, `GetMute`, `GetName`, `GetPan`, `GetRecArm`, `GetSend1`, `GetSend2`, `GetSend3`, `GetSend4`, `GetSolo`, `GetType`, `GetVolume`, `GetVolumeDB`, `SetColour`, `SetMute`, `SetName`, `SetPan`, `SetRecArm`, `SetSend1`, `SetSend2`, `SetSend3`, `SetSend4`, `SetSolo`, `SetVolume`
 - **Properties:** `Colour` (0), `Mute` (false), `Name`, `Pan` (0.5), `RecArm` (false), `Send1` (0.0), `Send2` (0.0), `Send3` (0.0), `Send4` (0.0), `Solo` (false), `Type` (Drum), `Volume` (0.0), `VolumeDB` (0.0)
 
@@ -122,7 +122,7 @@ Same shape as `normalTracks[i]`. Presence only.
 ## Clip matrix
 
 ### `mpc.clipMatrix`
-`CopyClip(sc, sr, dc, dr)`, `DeleteClip(c, r)`, `InsertRows(r, n)`, `CopyRow(src, dst)` used on device (COMMUNITY C16). Every function call costs ~2.9 ms (C12).
+`GetColumns` has missed an added track (FINDINGS 38). `CopyClip(sc, sr, dc, dr)`, `DeleteClip(c, r)`, `InsertRows(r, n)`, `CopyRow(src, dst)` used on device (COMMUNITY C16). Every function call costs ~2.9 ms (C12).
 - **Functions:** `AllClipsStopped`, `ClearRow`, `ClipIsPlaying`, `ClipIsRecording`, `ClipIsStopped`, `CopyClip`, `CopyRow`, `CopyTrack`, `CreateAudioTrack`, `CreateCVTrack`, `CreateClip`, `CreateDrumTrack`, `CreateKeygroupTrack`, `CreateMidiTrack`, `CreatePluginTrack`, `DeleteClip`, `DeleteRow`, `DeleteTrack`, `EditClip`, `EditTrack`, `FlattenClip`, `FlattenClipElastique`, `GetClipColour`, `GetClipName`, `GetColumns`, `GetRows`, `GetSelectedClipColumn`, `GetSelectedClipRow`, `GetTrackColour`, `GetTrackName`, `HasClip`, `InsertRowAndCapture`, `InsertRows`, `SelectClip`, `SelectRow`, `SelectTrack`, `SetClipEnd`, `SetClipLoopEnd`, `SetClipLoopStart`, `SetClipName`, `SetClipStart`, `SetRowColour`, `SetRowTempoTrigger`, `SetTrackName`, `StopAllClips`, `StopTrackClips`, `TrackIsPlaying`, `TrackIsRecording`, `TrackIsStopped`, `TriggerArrangeTrack`, `TriggerClip`, `TriggerRow`
 - **Sub-tables:** `selectedClip`
 
@@ -200,7 +200,7 @@ Verified in LPP3/LCXL3.
 - **Functions:** `DoublePress`, `Hold`, `Press`, `Release`, `Twist`
 
 ### `mpc.controlSurface.pads`
-Each function here costs ~2.9 ms (COMMUNITY C12). Virtual pad indices are 1-64. `SetCurrentBank` is ignored in Step Seq. `Tap` may ignore velocity; use `Press` + `Release`. No colour listener: poll `pads[i].GetColour()` (COMMUNITY C8).
+Each function here costs ~2.9 ms (COMMUNITY C12). Virtual pad indices are 1-64. `SetCurrentBank` is ignored in Step Seq. `IsPadVisible` is not a reliable drum-kit test (FINDINGS 37). `Tap` may ignore velocity; use `Press` + `Release`. No colour listener: poll `pads[i].GetColour()` (COMMUNITY C8).
 - **Indexed:** 0..15
 - **Functions:** `EnsurePadVisible`, `GetCurrentBank`, `IsPadVisible`, `IsPressed`, `IsPressedVirtual`, `LastHitPad`, `LightBrightness`, `LightRGBColor`, `Press`, `PressVirtual`, `Release`, `ReleaseAll`, `ReleaseVirtual`, `SetCurrentBank`, `Tap`, `TapVirtual`, `Velocity`, `VelocityVirtual`
 - **Properties:** `CurrentBank` (0)
