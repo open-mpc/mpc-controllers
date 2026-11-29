@@ -13,6 +13,7 @@ written down so you can build your own controller support without redoing the di
 - **[examples/mpc-launchpad-pro-mk3](examples/mpc-launchpad-pro-mk3)** (v1.4.0): a Novation Launchpad Pro MK3 as a state-aware clip grid + pads surface for an MPC (clip colours, track row, Q-Link pages), as a git submodule.
 - **[examples/mpc-launchcontrolxl-mk3](examples/mpc-launchcontrolxl-mk3)** (v1.1.1): a Novation Launch Control XL 3 as a mixer + Q-Link surface driven through its DAW mode (two-way: MPC state painted onto encoder LEDs and OLED), as a git submodule.
 - **[examples/mpc-launchpad-mini-mk3](examples/mpc-launchpad-mini-mk3)** (v1.0.0): a Novation Launchpad Mini MK3 as a clip/state grid, mixer and fader-menu surface, as a git submodule.
+- **[examples/movelink](examples/movelink)** (experimental): an Ableton Move (Schwung overtake module) standing in for the Force in force-link, over Wi-Fi.
 - **[Community scripts](#community-scripts)**: controller scripts other people have built from these notes.
 
 ## Why this exists
