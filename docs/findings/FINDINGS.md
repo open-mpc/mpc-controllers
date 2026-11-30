@@ -638,3 +638,25 @@ With track 1 armed and track 2 selected from the script (`aperture.SelectTrack`)
 still played track 1: selecting a track from a script did not move the arm (the MPC's multi-record button showed off).
 `mpc.tracks.normalTracks[i].SetRecArm(bool)` (dot call) works and reads back at once through `.RecArm.value`. ForceLink
 moves the arm to the picked track when exactly one track is armed; the user confirmed the pads then follow.
+
+## 40. Script clip rows: row 0 is the track's sequence (arrangement), clips are 1 up (2026-11-30, device, Live III 3.10.1.12)
+`mpc.clipMatrix.GetSelectedClipRow()` and `TriggerClip(col, row)` count rows with 0 = the track's Main / Sequence slot
+and 1 up = Clip Matrix slots. `TriggerClip(1, 0)`, meant as "the first clip", returned true and switched track 2 to its
+arrangement (the MPC Clip Bridge then reported `seq_mode=1`) while the clip stayed stopped. The selected row read by the
+script matched the bridge's (1, and 0 with the arrangement selected).
+
+## 41. Editing a track MPC is not on, through the MPC Clip Bridge addin (2026-11-30, device, Live III 3.10.1.12)
+[MPC Clip Bridge](https://github.com/stampman3000-jpg/mpc-clip-bridge) by stampman3000-jpg (MIT) is a library preloaded
+into MPC that serves a line protocol on a local socket: list tracks (with type and plugin name) and clips, read a clip's
+notes, write and delete notes, in any track's clip, without moving MPC's selection. It hooks MPC at per-build addresses
+and refuses to arm on a build it does not know (its 3.10.1.12 Gen 2 profile worked here, listed as untested upstream).
+- Lua has no sockets (only a native library loaded by the script would, FINDINGS 35), so a helper process talks to it: force-link's `flsurf`
+  runs the whole step page and the script only picks the track, lanes and page over sysex.
+- A write to an empty Clip Matrix slot creates the clip. `if_epoch=` stops a write landing in a newly loaded project.
+- Three notes written back to back were removed by one Undo (seen once).
+- It gives no clip play position, and none was found for scripts. force-link counts it: `sequencer.PlayheadPosition()`
+  (global sequence time, FINDINGS 28), carried over the sequence's loop, minus the beat on which the clip was seen to
+  start; a clip not seen starting is taken to be in step with the sequence. The user checked the resulting step playhead
+  on the device against MPC (2026-11-30).
+- This gets round FINDINGS 33 for note editing. Playing a non-current track live still depends on the record arm or the
+  track's MIDI input (FINDINGS 34, 39).

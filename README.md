@@ -41,7 +41,7 @@ Both firmwares have a Lua controller-script loader (found by reading the binarie
 
 In practice: on 3.9.1 a controller is an **input surface** (pads, buttons, knobs) with no clip colours or knob names.
 On 3.10 it can be **state-aware**: a clip grid with live colours, mute/solo/arm rows, named Q-links. Even on 3.10
-there are real limits (no state dump, no non-current-track editing): see
+there are real limits (no state dump, no non-current-track editing from a script alone): see
 [limitations](docs/limitations.md).
 
 ## Community scripts
@@ -55,7 +55,11 @@ Controller scripts built on this repo by other people. What we learned from them
 | Novation Launchpad Mini MK3 (v1.0.0) | [mpc-launchpad-mini-mk3](https://github.com/fuzboxz/mpc-launchpad-mini-mk3) ([submodule](examples/mpc-launchpad-mini-mk3)): clip/state grid with live colours, scene column, mixer and fader-menu pages | [@fuzboxz](https://github.com/fuzboxz) | Live III, MPC 3.10.1.8 |
 | Ableton Move (Schwung) | [mpc-control-script-move](https://github.com/ryanmgilmore/mpc-control-script-move) + [move-mpc-control](https://github.com/ryanmgilmore/move-mpc-control): pads, clip launcher, step sequencer, Q-links, over one USB cable | [@ryanmgilmore](https://github.com/ryanmgilmore) | Live II, MPC 3.10.1 |
 | Korg nanoKONTROL (Mk1) | [KorgNanoKontrolMk1_4_AkaiForce](https://github.com/kagusta1/KorgNanoKontrolMk1_4_AkaiForce): volume, pan, mute, cue, transport, view switching | [@kagusta1](https://github.com/kagusta1) | Force, MPC 3.10.1.12 |
-| Akai Force | [force-link](examples/force-link): a Force as an extra surface for a Live III (this repo's worked example) | this repo | Live III, MPC 3.10.0.49 / 3.10.1.8 |
+| Akai Force | [force-link](examples/force-link): a Force as an extra surface for a Live III (this repo's worked example) | this repo | Live III, MPC 3.10.0.49 / 3.10.1.8 / 3.10.1.12 |
+
+Addins these build on: [MPC Clip Bridge](https://github.com/stampman3000-jpg/mpc-clip-bridge) by
+[@stampman3000-jpg](https://github.com/stampman3000-jpg) (reads and edits clips from outside the script; used by
+force-link's STEP SEQ, FINDINGS 41).
 
 Built one? Open a PR adding a row (and, if you like, your repo as a submodule under `examples/`): the controller, a link, and the device and firmware you tested on.
 
