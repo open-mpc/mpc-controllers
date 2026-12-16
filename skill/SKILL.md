@@ -6,6 +6,7 @@ description: Write or debug MPC 3.10 Lua controller scripts (Akai MPC Live III /
 # MPC 3.10 controller scripts
 
 Start from the docs in this repo (paths relative to the repo root):
+0. `docs/akai-sdk.md`: Akai's official SDK, pinned at `reference/mpc-sdk` (run `git submodule update --init reference/mpc-sdk`). Use its `.ini`, lifecycle and API reference as the authority on what exists, and this repo for what fails; its `check_controller_script.py` checks a script pair.
 1. `docs/capabilities.md`: the API by task and install rules.
 2. `docs/api-reference.md`: every API name on 3.10.1.8 with notes; a name being present doesn't mean it works.
 3. `docs/limitations.md`: check this **before** promising a feature (no state dump, no non-current-track editing; per-track MIDI input *is* settable by track name, FINDINGS 34; `package.loadlib` loads native code, FINDINGS 35).
@@ -14,4 +15,4 @@ Start from the docs in this repo (paths relative to the repo root):
 6. `examples/force-link/`, and the community scripts linked in `README.md`: full working controllers to copy patterns from.
 
 Rules: claims are firmware-specific (3.10.0.49 / 3.10.1.8); say which build you are relying on. Never publish or
-ask for the signing salt or Akai binaries. Scripts need a valid checksum on hardware.
+ask for the signing salt or Akai binaries. Scripts need a valid checksum on 3.10 hardware; on 3.11 standalone they need the Unverified Controller Scripts enhancement and no checksum.

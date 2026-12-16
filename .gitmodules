@@ -10,3 +10,6 @@
 [submodule "examples/mpc-launchpad-mini-mk3"]
 	path = examples/mpc-launchpad-mini-mk3
 	url = https://github.com/fuzboxz/mpc-launchpad-mini-mk3.git
+[submodule "reference/mpc-sdk"]
+	path = reference/mpc-sdk
+	url = https://github.com/inmusic-software/mpc-sdk.git

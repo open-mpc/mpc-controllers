@@ -298,6 +298,7 @@ Every Force button, pressable from any device. No LED/state readback (FINDINGS 3
 - **Functions:** `AddSample`, `GetSampleMetadata`, `GetSampleNames`, `RemoveAll`, `RemoveSample`
 
 ### `mpc.filesystem`
+Our dump showed no members. Akai's SDK lists `Read`, `Write`, `Delete`, `FileSizeMB` (`Read` drops whitespace bytes); not yet tested here ([akai-sdk.md](akai-sdk.md)).
 
 ### `mpc.stepSequencerControl`
 

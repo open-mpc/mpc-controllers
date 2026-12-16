@@ -5,6 +5,8 @@ for its MPK mini (`/usr/share/Akai/SME0/Devices/Akai/`). Source: registered name
 device tests. Verified on 3.10.0.49 and 3.10.1.8 unless noted.
 
 ## Installing a script
+- **MPC 3.11 and desktop:** no checksum. On 3.11 standalone switch on Enhancements > Unverified Controller Scripts, leave out `checksum=`,
+  and reload by turning that setting off and on (Akai SDK; see [akai-sdk.md](akai-sdk.md)). The rest of this section is about 3.10.
 - A script is a `.ini` + `.lua` pair. The `.ini` has `input=` / `output=` port-name matches (order = port index),
   `script=` and `checksum=`.
 - Search dirs: `/usr/share/Akai/SME0/Devices` and `<user root>/MPC Documents/Devices` (user root is `/storage`,

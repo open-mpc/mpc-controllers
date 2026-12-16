@@ -1,5 +1,7 @@
 # What a controller script cannot do
 
+Akai's SDK lists what exists ([akai-sdk.md](akai-sdk.md)); this page lists what fails on a device.
+
 Each wall lists how we hit it and what (if anything) gets round it.
 
 | Limit | Evidence | Way round |
@@ -22,7 +24,7 @@ Each wall lists how we hit it and what (if anything) gets round it.
 | **`clipMatrix.GetColumns` can miss an added track** | FINDINGS 38 | Also count the named `tracks.normalTracks[i]` |
 | **Selecting a track from a script doesn't move the record arm**: the armed track keeps receiving the notes | FINDINGS 39 | `tracks.normalTracks[i].SetRecArm(bool)` |
 | **Clip row 0 is not the first clip**: it is the track's arrangement; `TriggerClip(c, 0)` switches the track to it | FINDINGS 40 | Number clips from 1 |
-| **No `io` or `os` in the Lua VM**: no files, no commands from Lua itself | FINDINGS 35 (device, Live III) | `package.loadlib` works: put that work in a native library |
+| **No `io` or `os` in the Lua VM**: no files, no commands from Lua itself (Akai's SDK lists an `mpc.filesystem` object, untested here: [akai-sdk.md](akai-sdk.md)) | FINDINGS 35 (device, Live III) | `package.loadlib` works: put that work in a native library |
 | **Each native function call costs ~2.9 ms** (one audio block); 32 per tick stall the screen | COMMUNITY C12 (device, Live II) | Poll properties (`.value`), which are free; keep function calls for actions |
 | **Not reachable**: doubling a clip's length, metronome play mode, a plugin's name, retrospective record (except by pressing Shift + Rec) | COMMUNITY C15, C16 | |
 | **Q-link bank changes update all 16 at once** | FINDINGS 26 | Follow a bank only when exactly one Q-link changes |
