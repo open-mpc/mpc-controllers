@@ -1,6 +1,6 @@
-# What an MPC 3.10 controller script can do
+# What an MPC controller script can do (3.10 and 3.11)
 
-MPC 3.10 has an official controller-script layer: **Lua 5.4 (sol2)** inside the MPC binary. Akai ships example scripts
+MPC 3.10 and 3.11 have an official controller-script layer: **Lua 5.4 (sol2)** inside the MPC binary. Akai ships example scripts
 for its MPK mini (`/usr/share/Akai/SME0/Devices/Akai/`). Source: registered names and docstrings in the binary, then
 device tests. Verified on 3.10.0.49 and 3.10.1.8 unless noted.
 
@@ -32,7 +32,7 @@ device tests. Verified on 3.10.0.49 and 3.10.1.8 unless noted.
 | Q-links | `qlinks.AddInfiniteCCToQLink` (1-63 cw, 64-127 ccw; verify with `IsQLinkMappedInfinite`), `SetQLinkFineAdjust`, `qlinks[i].GetPosition/TargetName/ValueString/IsTouched/Touch/Twist`. **Not `SetPosition`**: it changes the displayed value only (COMMUNITY C3) |
 | Route MIDI to a track (input port, channel, monitoring) | `mpc.tracks.SetTrackInputPort(name, n)`, `SetTrackInputChannel(name, ch)`, `SetTrackMonitorState(name, m)` and the `Get*` forms; also `GetTrackOutputPort/Channel`, `GetTrackVolume/Pan/Colour`, `IsTrackMidiTriggered/Mixable` (FINDINGS 34, device 3.10.1.12). Port values are opaque IDs, stable across restarts: read one from a track set by hand |
 | Pad colours, cheaply | `pads.virtual[vp].Colour.value` (0-127, every bank, a property: no 2.9 ms call, COMMUNITY C12, C14) |
-| Pads | `pads.AddNoteToMpcPad` (pad <= 15, current bank), `AddNoteToForcePad` (<= 63), `AddNoteToVirtualPad` (<= 127, absolute program pad); `pads.Tap/Press/ReleaseVirtual` (1-64); `pads.LightRGBColor/LightBrightness`; `pads.CurrentBank` |
+| Pads | `pads.AddNoteToMpcPad` (pad <= 15, current bank), `AddNoteToForcePad` (<= 63), `AddNoteToVirtualPad` (<= 127, absolute program pad); `pads.Tap/Press/ReleaseVirtual` (1-128 across all banks, Akai SDK; MPC's built-in help says 1-64); `pads.LightRGBColor/LightBrightness`; `pads.CurrentBank` |
 | Press Force buttons from a script | `mpc.force.<name>` (every Force button: `Press/Release/Hold/DoublePress/Help`) |
 | Copy / delete clips and scenes | `clipMatrix.CopyClip(sc, sr, dc, dr)`, `DeleteClip(c, r)`, `InsertRows(r, n)` + `CopyRow(src, dst)` (COMMUNITY C16) |
 | Edit notes | `selectedClip.events`: `CreateNoteEvent`, `DeleteEvent`, `SetNote`, `SetNoteVelocity`, `MoveEvent`, `SetNoteRatchet` |

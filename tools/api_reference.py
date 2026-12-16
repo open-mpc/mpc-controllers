@@ -17,25 +17,26 @@ CHUNK = 1400  # a line at least this long continues on the next line with the sa
 TABLE_NOTES = {
     "mpc.clipMatrix": "`GetColumns` has missed an added track (FINDINGS 38). `CopyClip(sc, sr, dc, dr)`, `DeleteClip(c, r)`, `InsertRows(r, n)`, `CopyRow(src, dst)` used on device (COMMUNITY C16). Every function call costs ~2.9 ms (C12).",
     "dev": "The device table, named after the script file. MPC calls the `Handle*` and `On*` functions; you define them. `HandleMIDISysex` gets its bytes through a Lua string literal: 0x0A, 0x0D, 0x27 and 0x5C break it (FINDINGS 36).",
-    "dev.clipMatrixAperture": "The script's own window on the clip matrix (verified FINDINGS 18, 30). `Show()`/`SetLabel()` draw it on the MPC screen.",
+    "dev.clipMatrixAperture": "The script's own window on the clip matrix (verified FINDINGS 18, 30). `Show()`/`SetLabel()` draw it on the MPC screen. By default it follows the window on MPC's screen; `SetFollowsTUI(false)` lets it move on its own (Akai SDK, untested here).",
     "dev.clipMatrixAperture.clipProperties[c][r]": "Per-slot properties, listenable. `State` enum: 0 NoSlot, 1 Empty, 2 Ready, 3 WillPlay, 4 Playing, 5 WillStopPlaying, 6 WillRecord, 7 Recording, 8 WillStopRecording, 9 WillOverdub, 10 Overdubbing, 11 WillStopOverdubbing (COMMUNITY C2). The dump stops at depth 4, so the slot members aren't listed; `Colour`, `State`, `Selected` are verified.",
     "dev.clipMatrixAperture.sceneProperties[i]": "One per scene row; `State` covers the whole row, including columns outside the window (COMMUNITY C2).",
     "dev.mappings.script": "Only notes/CCs registered here reach `HandleMIDI*`. Verified on MIDI channels other than the first (COMMUNITY, LCXL3).",
     "dev.mappings.controlSurface.qlinks": "Hand a CC to an MPC Q-link natively. `AddInfiniteCCToQLink` verified (LCXL3, 16/16 mapped); check with `IsQLinkMappedInfinite`.",
     "dev.mappings.controlSurface": "`AddCCToControl(ch, cc, \"Tap Tempo\")` takes a control's display name (COMMUNITY C8).",
-    "dev.midiOut": "`outputIndex` = order of the `output=` lines in the `.ini`. Sysex payload without F0/F7. Script-sent MIDI doesn't loop back through `mappings` (COMMUNITY C4).",
+    "dev.midiOut": "`outputIndex` = order of the `output=` lines in the `.ini`. Sysex payload without F0/F7; more than 1024 queued outgoing sysex messages are dropped (Akai SDK). Script-sent MIDI doesn't loop back through `mappings` (COMMUNITY C4).",
     "mpc.tracks": "**The `Get*/Set*` functions that take a track index error in every call form tried** (FINDINGS 30, 33). They take the track **name** instead: `GetTrackRecordArmed(name)`, `SetTrackRecordArmed(name, b)`, `GetSolo(name)`, `Get/SetTrackInputPort`, `Get/SetTrackInputChannel`, `Get/SetTrackMonitorState`, `GetTrackOutputPort/Channel`, `GetTrackVolume/Pan/Colour`, `IsTrackMidiTriggered/Mixable` work (COMMUNITY C13, FINDINGS 34); call with a dot, not `self`. Also known to work: `GetCount`, `SizeNormalTracks`, `SetCurrentTrack` (global index, COMMUNITY C7).",
     "mpc.tracks.normalTracks[i]": "128 slots whatever the project holds; count with `SizeNormalTracks()` (or the named slots). `SetRecArm(bool)` verified; the armed track receives controller notes whichever track is selected (FINDINGS 39). Index = global clip-matrix column, but not the MPC UI's track number when non-mixable tracks exist (COMMUNITY C7).",
     "mpc.tracks.masterTracks[i]": "Same shape as `normalTracks[i]`. Presence only.",
     "mpc.tracks.currentTrack": "`Index` is global (normal tracks, then master). Plugin-preset calls present; confirm on hardware.",
-    "mpc.controlSurface.qlinks[i]": "16, 0-based, column-major on the Live III (FINDINGS 26). `GetPosition` lags one change. **`SetPosition` only changes the displayed value** (COMMUNITY C3); use `Touch()` + `Twist(delta)`. `SetValue` is untested.",
+    "mpc.controlSurface.qlinks[i]": "16, 0-based, column-major on the Live III (FINDINGS 26). `GetPosition` lags one change. **`SetPosition` only changes the displayed value** (COMMUNITY C3); use `Touch()` + `Twist(delta)`; `Twist` takes an optional second argument, `fineAdjust` (Akai SDK). `SetValue` is untested.",
     "mpc.controlSurface.pads.virtual": "`virtual[vp].Colour.value`, vp 0-127: every pad of every bank as a property read (COMMUNITY C14).",
-    "mpc.controlSurface.pads": "Each function here costs ~2.9 ms (COMMUNITY C12). Virtual pad indices are 1-64. `SetCurrentBank` is ignored in Step Seq. `IsPadVisible` is not a reliable drum-kit test (FINDINGS 37). `Tap` may ignore velocity; use `Press` + `Release`. No colour listener: poll `pads[i].GetColour()` (COMMUNITY C8).",
+    "mpc.controlSurface.pads": "Each function here costs ~2.9 ms (COMMUNITY C12). Pad numbers count from 1: 1-16 in the current bank, and 1-128 across all eight banks for the `…Virtual` functions, `IsPadVisible`, `EnsurePadVisible`, `LightRGBColor` and `LightBrightness` (Akai SDK; MPC's built-in help says 1-64). `SetCurrentBank` is ignored in Step Seq. `IsPadVisible` is not a reliable drum-kit test (FINDINGS 37). `Tap` may ignore velocity; use `Press` + `Release`. No colour listener: poll `pads[i].GetColour()` (COMMUNITY C8).",
     "mpc.force": "Every Force button, pressable from any device. No LED/state readback (FINDINGS 30).",
     "mpc.engineMode": "`RequestModeChange(name)` takes menu-label names (COMMUNITY C11). Check `CurrentPopup` before project-scoped calls (COMMUNITY C6).",
     "mpc.clipMatrix.selectedClip.events": "Create/edit/delete only; no way to read or iterate events (FINDINGS 18, 25, 33).",
     "mpc.sequencer.quantiser": "Verified in LPP3/LCXL3.",
     "dev.timer": "`Start(ms)` sets the `HandleTimer` interval; `Now()` returns milliseconds (COMMUNITY C8).",
+    "mpc.filesystem": "Our dump showed no members. Akai's SDK lists `Read`, `Write`, `Delete`, `FileSizeMB` (`Read` drops whitespace bytes); not yet tested here ([akai-sdk.md](akai-sdk.md)).",
     "mpc.features": "`UseClipWorkflow` tells you whether the clip matrix is in use (COMMUNITY C8).",
 }
 BUTTON_MEMBERS = {"DoublePress", "Help", "Hold", "Press", "Release"}
@@ -115,6 +116,10 @@ def main():
     w("[mpc-launchpad-pro-mk3/docs/LUA-API-DUMP.md](https://github.com/fuzboxz/mpc-launchpad-pro-mk3/blob/main/docs/LUA-API-DUMP.md)")
     w("by [@fuzboxz](https://github.com/fuzboxz) (captured 2026-11-17 from inside a running script, depth 4).")
     w("Notes come from [FINDINGS](findings/FINDINGS.md) and [COMMUNITY](findings/COMMUNITY.md).\n")
+    w("**Argument types and descriptions** are in Akai's official reference, pinned here as `reference/mpc-sdk`:")
+    w("[api-reference.md](https://github.com/inmusic-software/mpc-sdk/blob/980ef41d3d19547b367a73c7c39dd8f3e40522c0/features/code/midi-controller-scripts/docs/api-reference.md).")
+    w("Akai lists the same names. This page adds what we saw work or fail on a device. MPC 3.11 keeps the same interface")
+    w("(`scriptVersion=1.0`), so the names here still apply; the device notes were checked on 3.10 builds.\n")
     w("**Present is not the same as working.** A name here only means the table has it. Several functions error or do")
     w("nothing when called (see the notes); anything without a note is untested. Property values are what the dump")
     w("saw on an empty project; read and write them through `.value`, and most can be listened to with")

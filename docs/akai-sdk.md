@@ -47,6 +47,9 @@ git submodule update --init reference/mpc-sdk
 | `qlinks[i].SetPosition` doesn't reach the parameter (COMMUNITY C3) | "Set the Q-Link to the given knob position" | Akai describes the intent. Our device result on 3.10.1.8 stands until re-tested on 3.11 |
 | `mpc.filesystem` has no members (api-reference) | Four functions | To test (above) |
 | `.ini` loader: `scriptVersion` must be `1.0` | Same, with full parser rules | Agrees |
+| Virtual pad numbers 1-64 (capabilities, api-reference) | 1-128 across all eight banks; MPC's built-in help says 1-64 | Docs changed to Akai's range; not re-tested |
+| `AddInfiniteCCToQLink` argument order unknown (COMMUNITY) | `(channel, cc, qlinkIndex)`, zero-based Q-Link | Answered |
+| SysEx bytes 0x0A, 0x0D, 0x27, 0x5C break `HandleMIDISysex` (FINDINGS 36) | Same: sysex is handed over as a single-quoted Lua string | Agrees |
 
 ## Checking a script with Akai's checker
 
