@@ -59,5 +59,10 @@ python3 reference/mpc-sdk/features/code/midi-controller-scripts/skills/write-mpc
 
 It is a static check of the `.ini` + `.lua` pair. It checks names against Akai's API reference, and checks globals, unbalanced `Add*`/`Remove*` mappings and `:` versus `.` calls.
 Run on force-link and the Launchpad Pro MK3 script (2026-12-16, offline) it raised mostly style warnings (globals, `checksum` set,
-upper-case base name). Both scripts also use `mpc.clipMatrix.clipProperties`, which the checker flags as missing from Akai's reference even though both
-scripts use it on a device. Treat a "not in the API reference" warning as a gap to check, not a proven error.
+upper-case base name). Both scripts then read clip properties from `mpc.clipMatrix.clipProperties`, which the checker flags as missing
+from Akai's reference; Akai documents them at `<deviceName>.clipMatrixAperture.clipProperties[column][row]`, and force-link
+v0.2.0 reads them there. Treat a "not in the API reference" warning as a gap to check, not a proven error.
+
+force-link v0.2.0 adds `link/script/check.sh`: Akai's checker, its own offline tests, and a trace of every API call the tests
+reach compared with Akai's API reference (`tools/akai_api_index.py`, `tools/api_trace.lua`, `tools/api_check.py`). The same
+tools can be pointed at another script that has a mock test.
