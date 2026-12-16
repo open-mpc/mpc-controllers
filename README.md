@@ -3,6 +3,7 @@
 What an MPC 3.10 **controller script** (the Lua layer) can and cannot do, found by testing on real hardware,
 written down so you can build your own controller support without redoing the digging.
 
+- **[docs/akai-sdk.md](docs/akai-sdk.md)**: Akai's official MPC SDK (pinned as `reference/mpc-sdk`): what it covers, what this repo adds, and what changes in MPC 3.11. **Read it first.**
 - **[docs/capabilities.md](docs/capabilities.md)**: the API surface, by what you want to do.
 - **[docs/limitations.md](docs/limitations.md)**: the hard walls, each with the evidence.
 - **[docs/api-reference.md](docs/api-reference.md)**: every table, function and property a script can see on 3.10.1.8, with notes on what works.
@@ -17,7 +18,10 @@ written down so you can build your own controller support without redoing the di
 - **[Community scripts](#community-scripts)**: controller scripts other people have built from these notes.
 
 ## Why this exists
-Controller support on MPC is thinly documented. Akai ships a handful of MPK mini scripts and no API reference, so
+Update, December 2026: Akai now publishes an official SDK with an API reference and a scripting guide; see
+[docs/akai-sdk.md](docs/akai-sdk.md). This repo stays useful for what the SDK does not say: what fails on a real device, and the workarounds.
+
+Controller support on MPC was thinly documented. Akai shipped a handful of MPK mini scripts and no API reference, so
 anyone who wants a Push, a Launchpad or a second Force to drive an MPC has to reverse-engineer what a script can reach.
 We did that while building [force-link](examples/force-link) (a Force as an extra surface for a Live III), and kept
 notes on every wall we hit. This repo publishes those notes so the next person can start from what works and what
@@ -69,7 +73,7 @@ build it was checked on; behaviour may change in later firmware. Some findings a
 say so. Re-test before relying on anything here.
 
 ## Ground rules
-Akai's software is not included and must not be added. Findings describe behaviour and give offsets for people who
+Akai's software (binaries, the signing salt) is not included and must not be added. Akai's MIT-licensed SDK is referenced as a submodule, not copied. Findings describe behaviour and give offsets for people who
 own the firmware; they do not redistribute code, and the script-signing salt is deliberately not published.
 Use at your own risk: several routes need root and restart MPC (which closes the open project).
 
