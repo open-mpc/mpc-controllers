@@ -12,6 +12,7 @@ Firmware is **MPC 3.10.1.8 (build 38fdde70994), Live III** unless noted.
 | **LPMK3** | [mpc-launchpad-mini-mk3](https://github.com/fuzboxz/mpc-launchpad-mini-mk3) (Novation Launchpad Mini MK3) | [@fuzboxz](https://github.com/fuzboxz) | device, 2026-11-18 |
 | **MOVE** | [mpc-control-script-move](https://github.com/ryanmgilmore/mpc-control-script-move) (MPC side) + [move-mpc-control](https://github.com/ryanmgilmore/move-mpc-control) (Schwung module): Ableton Move as pads, clips, steps, Q-links | [@ryanmgilmore](https://github.com/ryanmgilmore) | device, **MPC Live II, MPC 3.10.1**, 2026-11-13/19 |
 | **NK** | [KorgNanoKontrolMk1_4_AkaiForce](https://github.com/kagusta1/KorgNanoKontrolMk1_4_AkaiForce) (Korg nanoKONTROL Mk1) | [@kagusta1](https://github.com/kagusta1) | device, **Akai Force, MPC 3.10.1.12**, 2026-11-16/17 |
+| **LKMK4** | [mpc-launchkey-script](https://github.com/beraneck/mpc-launchkey-script) (Novation Launchkey MK4 61) | [@beraneck](https://github.com/beraneck) | device, **MPC Live II, MPC 3.11.0.12**, 2026-12-15/16 |
 
 Thanks to fuzboxz for publishing the Novation scripts, with device-test plans that make it clear which claims were
 checked on hardware, and to kagusta1 for the first script we know of running on a Force (and on a newer build than
@@ -158,6 +159,25 @@ on a plugin track, pads brightening as they play in Main.
   at startup: restart MPC after copying.
 - A good pattern: listen **and** poll-and-diff, so a listener that never fires costs latency, not correctness. MOVE also
   maps nothing but sysex until its surface says hello, and unmaps everything when heartbeats stop.
+
+## C18. `timer.Now()` is the Unix time in ms, truncated to a signed 32-bit integer (LKMK4, device 2026-12-16)
+Akai's reference says `Now()` is "truncated to a 32-bit integer" and is only for intervals. On the Live II it is
+signed: it read **-2144033660** at 18:54:23 UTC on 2026-12-16, which is that time in ms since 1970 truncated to 32
+bits (within 0.4 s). So it is negative for about 25 days out of 50: from 2026-12-16 17:56 UTC to 2027-01-10 14:28 UTC,
+then again from 2027-02-04 10:59 UTC.
+A script that starts a "last time" at `0` and tests `Now() - last >= interval` never fires while `Now()` is
+negative, with no error: LKMK4's pad colour polling and delayed screen updates stopped that afternoon, and the same
+script had worked the day before. `Now() + delay` compared with a later `Now()` also breaks at the jump from
+2^31 - 1 to -2^31.
+Fix: measure differences modulo 2^32, `(timer.Now() - since) & 0xFFFFFFFF`. Lua integers are 64-bit, so the mask
+gives the right elapsed time on both sides of the jump.
+Seen on a Live II (Gen 1); the truncation is in Akai's API reference, not in the CPU, so Gen 2 is likely the same
+(a `print(timer.Now())` settles it).
+
+## C19. `GetCurrentPopup()` values (LKMK4, device 2026-12-16)
+With no popup, `mpc.engineMode.GetCurrentPopup()` returns the string **`"No Popup"`**, not `nil` or `""`. The mode
+menu gives `"Mode Select"`. For the C6 guard, a test such as `popup ~= nil and popup ~= ""` therefore always
+reports a popup and blocks every call. Test `popup ~= "No Popup"`.
 
 ## Still unconfirmed in those projects
 `AddCCToScript` on MIDI channels other than 0 was confirmed by LCXL3 for channels 1, 7 and 16 (1-based) on device.
