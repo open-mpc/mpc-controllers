@@ -162,5 +162,6 @@ on a plugin track, pads brightening as they play in Main.
 ## Still unconfirmed in those projects
 `AddCCToScript` on MIDI channels other than 0 was confirmed by LCXL3 for channels 1, 7 and 16 (1-based) on device.
 The `AddInfiniteCCToQLink` argument order: LCXL3 tries `(ch, cc, qlink)` then `(qlink, ch, cc)` and checks with
-`IsQLinkMappedInfinite`; 16/16 mapped on device, but the log doesn't say which order won.
+`IsQLinkMappedInfinite`; 16/16 mapped on device, but the log doesn't say which order won. **Answered by Akai's SDK:**
+`AddInfiniteCCToQLink(channel, cc, qlinkIndex)`, with `qlinkIndex` zero-based.
 `clipMatrix.CopyClip/DeleteClip` and the plugin-preset calls are listed as "confirm on hardware".

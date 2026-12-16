@@ -1,13 +1,13 @@
 # mpc-controllers
 
-What an MPC 3.10 **controller script** (the Lua layer) can and cannot do, found by testing on real hardware,
+What an MPC **controller script** (the Lua layer, MPC 3.10 and 3.11) can and cannot do, found by testing on real hardware,
 written down so you can build your own controller support without redoing the digging.
 
 - **[docs/akai-sdk.md](docs/akai-sdk.md)**: Akai's official MPC SDK (pinned as `reference/mpc-sdk`): what it covers, what this repo adds, and what changes in MPC 3.11. **Read it first.**
 - **[docs/capabilities.md](docs/capabilities.md)**: the API surface, by what you want to do.
 - **[docs/limitations.md](docs/limitations.md)**: the hard walls, each with the evidence.
 - **[docs/api-reference.md](docs/api-reference.md)**: every table, function and property a script can see on 3.10.1.8, with notes on what works.
-- **[docs/recipes/](docs/recipes/)**: short how-tos for things that took effort to get right.
+- **[docs/recipes/](docs/recipes/)**: planned short how-tos (topics listed, not written yet).
 - **[docs/findings/](docs/findings/)**: the raw dated research log (firmware 3.9.1 to 3.10.1.12).
 - **[skill/](skill/)**: a Claude skill that points an AI agent at the docs above.
 - **[examples/force-link](examples/force-link)**: a complete working controller (an Akai Force as a surface for an MPC Live III), as a git submodule.
@@ -27,24 +27,25 @@ We did that while building [force-link](examples/force-link) (a Force as an extr
 notes on every wall we hit. This repo publishes those notes so the next person can start from what works and what
 doesn't, instead of rediscovering it. force-link is the worked example.
 
-## What changed between 3.9 and 3.10
-Both firmwares have a Lua controller-script loader (found by reading the binaries; checked on device for 3.10).
-3.10 is where it becomes useful for state-aware surfaces. (FINDINGS 5, 8, 11)
+## What changed between 3.9, 3.10 and 3.11
+All three have a Lua controller-script loader (3.9 and 3.10 found by reading the binaries, 3.10 checked on device; 3.11 from
+Akai's SDK). 3.10 is where it becomes useful for state-aware surfaces; 3.11 drops the checksum. (FINDINGS 5, 8, 11)
 
-| | 3.9.1 | 3.10 |
-|---|---|---|
-| Script loader | present, **no checksum** (unsigned scripts should load; untested on 3.9.1) | present, **signed**: `checksum = sha256(lua + salt)` |
-| API | mapping only: `AddNoteToMpcPad/ForcePad`, `AddNoteToControl`, `AddInfiniteCCToQLink`, `SendMIDI*`, `timer`, `TapVirtual` | adds everything below |
-| Clip grid (`clipMatrixAperture`, clip colour/state) | no | yes |
-| Per-track mute / solo / rec arm properties | no (a button press can be mapped, but there's no state back) | yes |
-| Q-link names (`TargetName`, `ValueString`) | no, so no way to know what a knob controls | yes |
-| Sysex into the script (`HandleMIDISysex`) | no | yes |
-| Mode change, TUI feedback, `AddNoteToVirtualPad` | no | yes |
-| `mpc.force.*` (one control per Force button) | not seen | yes (3.10.1.8) |
-| Note editing on the selected clip | no | yes |
+| | 3.9.1 | 3.10 | 3.11 |
+|---|---|---|---|
+| Script loader | present, **no checksum** (unsigned scripts should load; untested on 3.9.1) | present, **signed**: `checksum = sha256(lua + salt)` | **unsigned scripts load** when the user switches on Enhancements > Unverified Controller Scripts; leave `checksum=` out |
+| Reload without restarting MPC | no | no | switch Unverified Controller Scripts off and on |
+| API | mapping only: `AddNoteToMpcPad/ForcePad`, `AddNoteToControl`, `AddInfiniteCCToQLink`, `SendMIDI*`, `timer`, `TapVirtual` | adds everything below | same interface as 3.10 (`scriptVersion=1.0`), now documented by Akai |
+| Clip grid (`clipMatrixAperture`, clip colour/state) | no | yes | yes |
+| Per-track mute / solo / rec arm properties | no (a button press can be mapped, but there's no state back) | yes | yes |
+| Q-link names (`TargetName`, `ValueString`) | no, so no way to know what a knob controls | yes | yes |
+| Sysex into the script (`HandleMIDISysex`) | no | yes | yes |
+| Mode change, TUI feedback, `AddNoteToVirtualPad` | no | yes | yes |
+| `mpc.force.*` (one control per Force button) | not seen | yes (3.10.1.8) | yes |
+| Note editing on the selected clip | no | yes | yes |
 
 In practice: on 3.9.1 a controller is an **input surface** (pads, buttons, knobs) with no clip colours or knob names.
-On 3.10 it can be **state-aware**: a clip grid with live colours, mute/solo/arm rows, named Q-links. Even on 3.10
+On 3.10 and 3.11 it can be **state-aware**: a clip grid with live colours, mute/solo/arm rows, named Q-links. Even on 3.10
 there are real limits (no state dump, no non-current-track editing from a script alone): see
 [limitations](docs/limitations.md).
 
@@ -68,7 +69,8 @@ force-link's STEP SEQ, FINDINGS 41).
 Built one? Open a PR adding a row (and, if you like, your repo as a submodule under `examples/`): the controller, a link, and the device and firmware you tested on.
 
 ## Scope
-Verified on **MPC 3.10.0.49, 3.10.1.8 and 3.10.1.12** (Live III, Gen 2) unless a note says otherwise. Each claim is tagged with the
+Verified on **MPC 3.10.0.49, 3.10.1.8 and 3.10.1.12** (Live III, Gen 2) unless a note says otherwise. MPC 3.11 keeps the same
+script interface; what changes there comes from Akai's SDK ([docs/akai-sdk.md](docs/akai-sdk.md)) and has not been re-tested here. Each claim is tagged with the
 build it was checked on; behaviour may change in later firmware. Some findings are about the Force (MPC 3.9.1) and
 say so. Re-test before relying on anything here.
 
@@ -80,4 +82,4 @@ Use at your own risk: several routes need root and restart MPC (which closes the
 ## Contributing
 Corrections and new findings welcome: say the firmware build, the device, and how you checked.
 
-Licence: documentation CC-BY-4.0; code samples MIT.
+Licence: documentation [CC-BY-4.0](LICENSE-docs); code and code samples [MIT](LICENSE). Submodules under `examples/` and `reference/` carry their own licences.

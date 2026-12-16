@@ -1,5 +1,5 @@
-# Recipes
-Stubs to be filled from `examples/force-link/link/HANDOFF_LINK.md` and `FINDINGS.md`. Each should be a short how-to
+# Recipes (planned)
+Not written yet. Topics to be filled from `examples/force-link/link/HANDOFF_LINK.md` and `FINDINGS.md`. Each should be a short how-to
 with a minimal script snippet and the firmware it was tested on.
 
 - Light pads with colour and brightness

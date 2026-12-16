@@ -1,9 +1,9 @@
 ---
 name: mpc-controller-scripts
-description: Write or debug MPC 3.10 Lua controller scripts (Akai MPC Live III / Force surfaces, MIDI controllers): the available API, what it cannot do, and verified quirks. Use when the user mentions MPC controller scripts, the Devices folder, script .ini/.lua, Q-links, clip matrix, aperture, mpc.force, or driving an MPC from a hardware controller.
+description: Write or debug MPC 3.10 / 3.11 Lua controller scripts (Akai MPC Live III / Force surfaces, MIDI controllers): the available API, what it cannot do, and verified quirks. Use when the user mentions MPC controller scripts, the Devices folder, script .ini/.lua, Q-links, clip matrix, aperture, mpc.force, or driving an MPC from a hardware controller.
 ---
 
-# MPC 3.10 controller scripts
+# MPC 3.10 / 3.11 controller scripts
 
 Start from the docs in this repo (paths relative to the repo root):
 0. `docs/akai-sdk.md`: Akai's official SDK, pinned at `reference/mpc-sdk` (run `git submodule update --init reference/mpc-sdk`). Use its `.ini`, lifecycle and API reference as the authority on what exists, and this repo for what fails; its `check_controller_script.py` checks a script pair.
