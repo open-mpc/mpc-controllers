@@ -60,7 +60,7 @@ Controller scripts built on this repo by other people. What we learned from them
 | Novation Launchpad Mini MK3 (v1.0.0) | [mpc-launchpad-mini-mk3](https://github.com/fuzboxz/mpc-launchpad-mini-mk3) ([submodule](examples/mpc-launchpad-mini-mk3)): clip/state grid with live colours, scene column, mixer and fader-menu pages | [@fuzboxz](https://github.com/fuzboxz) | Live III, MPC 3.10.1.8 |
 | Ableton Move (Schwung) | [mpc-control-script-move](https://github.com/ryanmgilmore/mpc-control-script-move) + [move-mpc-control](https://github.com/ryanmgilmore/move-mpc-control): pads, clip launcher, step sequencer, Q-links, over one USB cable | [@ryanmgilmore](https://github.com/ryanmgilmore) | Live II, MPC 3.10.1 |
 | Korg nanoKONTROL (Mk1) | [KorgNanoKontrolMk1_4_AkaiForce](https://github.com/kagusta1/KorgNanoKontrolMk1_4_AkaiForce): volume, pan, mute, cue, transport, view switching | [@kagusta1](https://github.com/kagusta1) | Force, MPC 3.10.1.12 |
-| Akai Force | [force-link](examples/force-link): a Force as an extra surface for a Live III (this repo's worked example) | this repo | Live III, MPC 3.10.0.49 / 3.10.1.8 / 3.10.1.12 |
+| Akai Force | [force-link](examples/force-link) (v0.2.0): a Force as an extra surface for a Live III (this repo's worked example) | this repo | Live III, MPC 3.10.0.49 / 3.10.1.8 / 3.10.1.12 / 3.11.0.12 |
 
 Addins these build on: [MPC Clip Bridge](https://github.com/stampman3000-jpg/mpc-clip-bridge) by
 [@stampman3000-jpg](https://github.com/stampman3000-jpg) (reads and edits clips from outside the script; used by
