@@ -15,10 +15,11 @@ Each wall lists how we hit it and what (if anything) gets round it.
 | **`qlinks[i].GetPosition()` lags one change**; `Twist` wraps | FINDINGS 26 | Use MPC's own infinite-CC mapping; cap per-step deltas |
 | **`qlinks[i].SetPosition` doesn't reach the parameter**: only `ValueString` changes | COMMUNITY C3 (device, 3.10.1.8) | `Touch()` + `Twist(delta)`, or route the CC with `AddInfiniteCCToQLink` |
 | **MIDI the script sends doesn't loop back through `mappings.*`** | COMMUNITY C4 | Call the control API directly |
-| **Native calls can abort MPC while a popup is open** | COMMUNITY C6 (device, 3.10.1.8) | Check `engineMode.CurrentPopup` first |
+| **Native calls can abort MPC while a popup is open** | COMMUNITY C6 (device, 3.10.1.8) | Check `engineMode.CurrentPopup` first: with no popup it is `"No Popup"` (COMMUNITY C19) |
 | **The `.ini` loader fails silently** (bad `scriptVersion`, missing `[info]`, wrong port name) | COMMUNITY C5, C9 | `scriptVersion=1.0`; port name from `/proc/asound/seq/clients`; a check like LPP3's `check-ini.sh` |
 | **No scriptable cue on the Force**: `Solo` only works in "solo tracks" mode | COMMUNITY C10 (Force, 3.10.1.12) | Emulate `mpc.force.solo` + the track button |
 | **Pad colours have no listener**; no readable selected Q-link; no API for the 8x8 pad view | COMMUNITY C8 | Poll pad colours (~100 ms) |
+| **`timer.Now()` turns negative for ~25 days out of 50** (Unix ms truncated to signed 32 bits): `Now() - 0 >= interval` stays false, with no error | COMMUNITY C18 (device, Live II 3.11.0.12) | Measure `(timer.Now() - since) & 0xFFFFFFFF` |
 | **Sysex into a script breaks on bytes 0x0A, 0x0D, 0x27, 0x5C** (the message is compiled into a Lua string literal) and arrives slowly | FINDINGS 36 (device, Live III 3.10.1.12) | Escape those bytes at the sender; send a few messages a second, only on change |
 | **No dependable "is this plugin a drum kit?"**: `pads.IsPadVisible` has been wrong both ways | FINDINGS 37 | Give the user a manual switch |
 | **`clipMatrix.GetColumns` can miss an added track** | FINDINGS 38 | Also count the named `tracks.normalTracks[i]` |
