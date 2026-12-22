@@ -63,6 +63,15 @@ Controller scripts built on this repo by other people. What we learned from them
 | Novation Launchkey MK4 61 | [mpc-launchkey-script](https://github.com/beraneck/mpc-launchkey-script): transport and LEDs, faders on track/submix/return/output banks with mutes, encoders following the keyboard's modes (Q-links, pan, sends), Drum pads as MPC pads with banks A-H, DAW pad modes (tracks, mute/solo, clip launch, scenes), screen | [@beraneck](https://github.com/beraneck) | Live II, MPC 3.11.0.12 |
 | Akai Force | [force-link](examples/force-link) (v0.2.0): a Force as an extra surface for a Live III (this repo's worked example) | this repo | Live III, MPC 3.10.0.49 / 3.10.1.8 / 3.10.1.12 / 3.11.0.12 |
 
+### Listing a script in the catalog
+The Open MPC catalog lists controller scripts for **MPC OS 3.11 and later only**, and the Plugin Manager installs them into `Devices/`. A listed script is
+unsigned and readable: a `.ini` without a `checksum` line and the `.lua` it names, in one folder (3.11 runs it when UNVERIFIED CONTROLLER SCRIPTS is on).
+The signed, minified builds some scripts ship for 3.10 are not listed. To add one: package it with `tools/package_controller.py` from
+[open-mpc/mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins), attach the zip to a release of your own repo, test it on a real 3.11 device, and send the
+`catalog/controllers.json` entry. The steps are in
+[docs/ADDING_TO_THE_CATALOG.md](https://github.com/open-mpc/mpc-vst-plugins/blob/main/docs/ADDING_TO_THE_CATALOG.md) ("A controller script"). Nothing is listed
+without its author's agreement.
+
 Addins these build on: [MPC Clip Bridge](https://github.com/stampman3000-jpg/mpc-clip-bridge) by
 [@stampman3000-jpg](https://github.com/stampman3000-jpg) (reads and edits clips from outside the script; used by
 force-link's STEP SEQ, FINDINGS 41).
