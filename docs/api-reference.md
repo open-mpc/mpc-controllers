@@ -245,6 +245,7 @@ Every Force button, pressable from any device. No LED/state readback (FINDINGS 3
 - **Properties:** `TargetName`, `ValueString`
 
 ### `mpc.force.crossfader`
+Despite the namespace this exists on a non-Force MPC too (MPC One+, 3.11.0.12). `Move(x)` takes a normalised **0.0-1.0** position (0.0 = all A, 1.0 = all B), not 0-127, and moves the Project Crossfader (Crossfader 1, Side A/B); the on-screen handle follows. No getter for the current position (COMMUNITY C20).
 - **Functions:** `Move`
 
 ### `mpc.force.dataDial`

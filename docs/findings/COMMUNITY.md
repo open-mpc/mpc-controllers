@@ -13,6 +13,7 @@ Firmware is **MPC 3.10.1.8 (build 38fdde70994), Live III** unless noted.
 | **MOVE** | [mpc-control-script-move](https://github.com/ryanmgilmore/mpc-control-script-move) (MPC side) + [move-mpc-control](https://github.com/ryanmgilmore/move-mpc-control) (Schwung module): Ableton Move as pads, clips, steps, Q-links | [@ryanmgilmore](https://github.com/ryanmgilmore) | device, **MPC Live II, MPC 3.10.1**, 2026-11-13/19 |
 | **NK** | [KorgNanoKontrolMk1_4_AkaiForce](https://github.com/kagusta1/KorgNanoKontrolMk1_4_AkaiForce) (Korg nanoKONTROL Mk1) | [@kagusta1](https://github.com/kagusta1) | device, **Akai Force, MPC 3.10.1.12**, 2026-11-16/17 |
 | **LKMK4** | [mpc-launchkey-script](https://github.com/beraneck/mpc-launchkey-script) (Novation Launchkey MK4 61) | [@beraneck](https://github.com/beraneck) | device, **MPC Live II, MPC 3.11.0.12**, 2026-12-15/16 |
+| **MVC** | [mpc-crossfader](https://github.com/leirrhea/mpc-crossfader) (MIDI CC to Project Crossfader generator) | [@leirrhea](https://github.com/leirrhea) | device, **MPC One+ (Gen 1), MPC 3.11.0.12**, 2026-12-23 |
 
 Thanks to fuzboxz for publishing the Novation scripts, with device-test plans that make it clear which claims were
 checked on hardware, and to kagusta1 for the first script we know of running on a Force (and on a newer build than
@@ -178,6 +179,21 @@ Seen on a Live II (Gen 1); the truncation is in Akai's API reference, not in the
 With no popup, `mpc.engineMode.GetCurrentPopup()` returns the string **`"No Popup"`**, not `nil` or `""`. The mode
 menu gives `"Mode Select"`. For the C6 guard, a test such as `popup ~= nil and popup ~= ""` therefore always
 reports a popup and blocks every call. Test `popup ~= "No Popup"`.
+
+## C20. `mpc.force.crossfader.Move` works on a non-Force MPC and takes 0.0-1.0 (MVC, device 2026-12-23)
+On an **MPC One+ (Gen 1, MPC 3.11.0.12)**, which has neither a Touch Strip nor a Force crossfader,
+`mpc.force.crossfader.Move(x)` exists and moves the **Project Crossfader** (Q-Link Edit > Crossfader:
+"Crossfader 1", Side A/B). Despite living under `mpc.force`, it is present on this MPC.
+
+`x` is a **normalised 0.0-1.0** position, not a 0-127 CC value. A script registered with
+`AddCCToScript(15, 20)` and calling `Move(value / 127.0)` moved the handle linearly for CC 20 values
+0 / 32 / 64 / 96 / 127 to the A end / 25 % / centre / 75 % / B end, and the MPC's on-screen A/B handle
+followed. The test script was bound with `input=MPC Remote Out` (the add-in's port) via its `.ini`; any
+other MPC MIDI input port should behave the same as long as the `.ini` `input=` name matches a port that
+connects (COMMUNITY C9).
+
+The API dump lists only `Move` under `mpc.force.crossfader`; no function to read the current position
+was found, so a script can move it but not read it back.
 
 ## Still unconfirmed in those projects
 `AddCCToScript` on MIDI channels other than 0 was confirmed by LCXL3 for channels 1, 7 and 16 (1-based) on device.
