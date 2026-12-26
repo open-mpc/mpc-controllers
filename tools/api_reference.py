@@ -32,6 +32,7 @@ TABLE_NOTES = {
     "mpc.controlSurface.pads.virtual": "`virtual[vp].Colour.value`, vp 0-127: every pad of every bank as a property read (COMMUNITY C14).",
     "mpc.controlSurface.pads": "Each function here costs ~2.9 ms (COMMUNITY C12). Pad numbers count from 1: 1-16 in the current bank, and 1-128 across all eight banks for the `…Virtual` functions, `IsPadVisible`, `EnsurePadVisible`, `LightRGBColor` and `LightBrightness` (Akai SDK; MPC's built-in help says 1-64). `SetCurrentBank` is ignored in Step Seq. `IsPadVisible` is not a reliable drum-kit test (FINDINGS 37). `Tap` may ignore velocity; use `Press` + `Release`. No colour listener: poll `pads[i].GetColour()` (COMMUNITY C8).",
     "mpc.force": "Every Force button, pressable from any device. No LED/state readback (FINDINGS 30).",
+    "mpc.force.crossfader": "Despite the namespace this exists on a non-Force MPC too (MPC One+, 3.11.0.12). `Move(x)` takes a normalised **0.0-1.0** position (0.0 = all A, 1.0 = all B), not 0-127, and moves the Project Crossfader (Crossfader 1, Side A/B); the on-screen handle follows. No getter for the current position (COMMUNITY C20).",
     "mpc.engineMode": "`RequestModeChange(name)` takes menu-label names (COMMUNITY C11). Check `CurrentPopup` before project-scoped calls (COMMUNITY C6).",
     "mpc.clipMatrix.selectedClip.events": "Create/edit/delete only; no way to read or iterate events (FINDINGS 18, 25, 33).",
     "mpc.sequencer.quantiser": "Verified in LPP3/LCXL3.",
